@@ -1,0 +1,45 @@
+{% extends "personas/BASE.html" %}
+
+{% block contenido %}
+<h1 class="h3 text-center mb-4">BIENVENIDO A DOMICILIOS</h1>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <span>Total de domicilios: <strong>{{ conteo_domicilios }}</strong></span>
+    <a href="{% url 'NUEVO_DOMICILIO' %}" class="btn btn-cereza">REGISTRAR DOMICILIO</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header text-white" style="background-color: #9b1b30;">LISTA DE DOMICILIOS</div>
+    <div class="table-responsive">
+        <table class="table table-striped mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>CALLE</th>
+                    <th>N.º</th>
+                    <th>PAÍS</th>
+                    <th class="text-end">ACCIONES</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in lista_domicilios %}
+                <tr>
+                    <td>{{ d.id }}</td>
+                    <td>{{ d.calle }}</td>
+                    <td>{{ d.no_calle }}</td>
+                    <td>{{ d.pais }}</td>
+                    <td class="text-end">
+                        <a href="{% url 'DATOS_DOMICILIO' d.id %}" class="btn btn-sm btn-outline-secondary">VER FICHA</a>
+                        <a href="{% url 'EDITAR_DOMICILIO' d.id %}" class="btn btn-sm btn-cereza">MODIFICAR</a>
+                        <a href="{% url 'ELIMINAR_DOMICILIO' d.id %}" class="btn btn-sm btn-outline-danger"
+                           onclick="return confirm('Al eliminar este domicilio también se eliminarán las personas asociadas. ¿Continuar?');">ELIMINAR</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center">No hay domicilios registrados.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

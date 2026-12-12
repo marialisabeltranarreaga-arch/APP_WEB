@@ -1,0 +1,29 @@
+{% extends "personas/BASE.html" %}
+
+{% block contenido %}
+<div style="max-width: 600px; margin: auto;">
+
+    <h1 class="h3 text-center mb-4"> INFORMACIÓN DEL USUARIO </h1>
+
+    <div class="card shadow-sm">
+        <div class="card-header text-white" style="background-color: #9b1b30;">
+            {{uni_persona.nombre}} {{uni_persona.apellido}}
+        </div>
+
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item"><strong>ID:</strong> {{uni_persona.id}}</li>
+            <li class="list-group-item"><strong>N.º IDENTIFICACIÓN:</strong> {{uni_persona.cedula|default:"-"}}</li>
+            <li class="list-group-item"><strong>EDAD:</strong> {{uni_persona.edad}}</li>
+            <li class="list-group-item"><strong>TELÉFONO:</strong> {{uni_persona.telefono|default:"-"}}</li>
+            <li class="list-group-item"><strong>EMAIL:</strong> {{uni_persona.email}}</li>
+            <li class="list-group-item"><strong>DOMICILIO:</strong> {{uni_persona.domicilio}}</li>
+        </ul>
+
+        <div class="card-footer d-flex justify-content-end">
+            <a href="{% url 'EDITAR' uni_persona.id %}" class="btn btn-cereza me-2"> MODIFICAR </a>
+            <a href="{% url 'ELIMINAR' uni_persona.id %}" class="btn btn-cereza"> ELIMINAR </a>
+        </div>
+    </div>
+
+</div>
+{% endblock %}</html>

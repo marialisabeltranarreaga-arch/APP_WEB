@@ -1,0 +1,23 @@
+{% extends "personas/BASE.html" %}
+
+{% block contenido %}
+<div style="max-width: 600px; margin: auto;">
+    <h1 class="h3 text-center mb-4">MODIFICAR DOMICILIO</h1>
+
+    <div class="card shadow-sm">
+        <div class="card-header text-white" style="background-color: #9b1b30;">
+            DATOS DEL DOMICILIO
+        </div>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="card-body">
+                {{ formaDomicilio.as_p }}
+            </div>
+            <div class="card-footer d-flex justify-content-end">
+                <button type="submit" class="btn btn-cereza me-2">GUARDAR</button>
+                <a href="{% url 'DOMICILIOS' %}" class="btn btn-outline-secondary">CANCELAR</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

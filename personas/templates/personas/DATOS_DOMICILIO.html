@@ -1,0 +1,22 @@
+{% extends "personas/BASE.html" %}
+
+{% block contenido %}
+<div style="max-width: 600px; margin: auto;">
+    <h1 class="h3 text-center mb-4">FICHA DEL DOMICILIO</h1>
+
+    <div class="card shadow-sm">
+        <div class="card-header text-white" style="background-color: #9b1b30;">
+            DOMICILIO N.º {{ uni_domicilio.id }}
+        </div>
+        <div class="card-body">
+            <p><strong>CALLE:</strong> {{ uni_domicilio.calle }}</p>
+            <p><strong>N.º DE CALLE:</strong> {{ uni_domicilio.no_calle }}</p>
+            <p><strong>PAÍS:</strong> {{ uni_domicilio.pais }}</p>
+        </div>
+        <div class="card-footer d-flex justify-content-between">
+            <a href="{% url 'DOMICILIOS' %}" class="btn btn-outline-secondary">VOLVER</a>
+            <a href="{% url 'EDITAR_DOMICILIO' uni_domicilio.id %}" class="btn btn-cereza">MODIFICAR</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

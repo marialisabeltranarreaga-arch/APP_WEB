@@ -1,0 +1,77 @@
+{% extends "personas/BASE.html" %}
+
+{% block titulo %}GESTIÓN DE USUARIOS{% endblock %}
+
+{% block contenido %}
+<style>
+    .table {
+        --bs-table-border-color: black;
+    }
+    .table > :not(caption) > * > * {
+        border: 1px solid black !important;
+    }
+    thead th {
+        background-color: #9b1b30 !important;
+        color: white !important;
+    }
+</style>
+
+<h1 class="h3 text-center mb-4"> SISTEMA DE ADMINISTRACIÓN DE USUARIOS </h1>
+
+<div class="row">
+    <div class="col-lg-8">
+        <table class="table table-bordered border-black table-striped table-hover table-sm text-center align-middle w-auto">
+            <thead class="table-danger">
+                <tr>
+                    <th> ID </th>
+                    <th> N.º IDENTIFICACIÓN </th>
+                    <th> NOMBRE </th>
+                    <th> TELÉFONO </th>
+                    <th colspan="3"> OPERACIONES </th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for persona in lista_personas %}
+                <tr>
+                    <td> {{persona.id}} </td>
+                    <td>{{persona.cedula}}</td>
+                    <td> {{persona.nombre}} {{persona.apellido}} </td>
+                    <td>{{persona.telefono}}</td>
+                    <td><a href="{% url 'DATOS' persona.id %}" class="btn btn-sm btn-cereza"> VER FICHA </a></td>
+                    <td><a href="{% url 'EDITAR' persona.id %}" class="btn btn-sm btn-cereza"> MODIFICAR </a></td>
+                    <td><a href="{% url 'ELIMINAR' persona.id %}" class="btn btn-sm btn-cereza"
+                           onclick="return confirm('¿Eliminar este usuario?');"> ELIMINAR </a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card shadow-sm w-auto d-inline-block">
+            <div class="card-body p-0">
+                <table class="table table-bordered table-sm text-center align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th> ID </th>
+                            <th> CALLE </th>
+                            <th> NO_CALLE </th>
+                            <th> PAÍS </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for domicilio in domicilios %}
+                        <tr>
+                            <td> {{domicilio.id}} </td>
+                            <td> {{domicilio.calle}} </td>
+                            <td> {{domicilio.no_calle}} </td>
+                            <td> {{domicilio.pais}} </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
